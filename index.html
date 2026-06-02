@@ -1,0 +1,88 @@
+import time
+
+def exibir_status(leite, pasto, ambiente, caixa):
+    print("\n" + "="*40)
+    print("      STATUS ATUAL DA FAZENDA")
+    print("="*40)
+    print(f"🥛 Produção de Leite: {leite} Litros/dia")
+    print(f"🌱 Qualidade do Pasto: {pasto}%")
+    print(f"🌳 Saúde Ambiental: {ambiente}/100")
+    print(f"💰 Caixa da Fazenda: R$ {caixa:.2f}")
+    print("="*40 + "\n")
+
+def simulador_agrinho():
+    print("🌱🥛 BEM-VINDO AO SIMULADOR AGRO FORTE, FUTURO SUSTENTÁVEL! 🥛🌱")
+    print("Gerencie sua produção de leite encontrando o equilíbrio perfeito.")
+    time.sleep(2)
+    
+    # Status Iniciais
+    producao_leite = 500  # litros iniciais
+    qualidade_pasto = 70  # em %
+    saude_ambiental = 60  # score de 0 a 100
+    caixa = 5000.0        # dinheiro em R$
+    
+    rodada = 1
+    while rodada <= 3:
+        exibir_status(producao_leite, qualidade_pasto, saude_ambiental, caixa)
+        print(f"--- RODADA {rodada} de 3 ---")
+        print("Escolha sua estratégia de manejo para esta temporada:")
+        print("[1] Sistema de Pastoreio Rotacionado + Plantio de Árvores (ILPF)")
+        print("[2] Uso intensivo de pasto comum sem descanso (Manejo Tradicional)")
+        print("[3] Investir em captação de água da chuva e reaproveitamento de dejetos")
+        
+        escolha = input("Digite o número da sua escolha: ")
+        
+        if escolha == "1":
+            print("\n🔄 Você adotou o Pastoreio Rotacionado e Integração Lavoura-Pecuária-Floresta!")
+            print("As árvores geram sombra (conforto térmico para as vacas) e o solo descansa.")
+            caixa -= 1500
+            qualidade_pasto += 20
+            saude_ambiental += 20
+            producao_leite += 150  # Vacas com menos estresse térmico produzem mais leite!
+            
+        elif escolha == "2":
+            print("\n⚠️ Você optou pelo manejo tradicional sem descanso do solo.")
+            print("O solo compactou e o capim enfraqueceu. O estresse das vacas aumentou.")
+            caixa += 1000  # Lucro imediato sem gastos
+            qualidade_pasto -= 25
+            saude_ambiental -= 20
+            producao_leite -= 100
+            
+        elif escolha == "3":
+            print("\n💧 Você investiu em sustentabilidade hídrica e biofertilizantes!")
+            print("Reduziu o custo com adubos químicos e protegeu as nascentes da fazenda.")
+            caixa -= 1200
+            saude_ambiental += 25
+            qualidade_pasto += 10
+            producao_leite += 50
+            
+        else:
+            print("\n❌ Opção inválida. Você perdeu a chance de agir nesta rodada.")
+        
+        # Ajustes de limites (máximo 100%)
+        qualidade_pasto = min(100, max(0, qualidade_pasto))
+        saude_ambiental = min(100, max(0, saude_ambiental))
+        
+        # Faturamento da rodada baseado na produção de leite (Preço estipulado por litro: R$ 2,50)
+        lucro_rodada = producao_leite * 2.50 * 30  # faturamento de 1 mês
+        caixa += lucro_rodada
+        print(f"📈 Faturamento com a venda de leite no mês: +R$ {lucro_rodada:.2f}")
+        
+        rodada += 1
+        time.sleep(3)
+    
+    # --- FIM DA SIMULAÇÃO / AVALIAÇÃO ---
+    print("\n" + "="*50)
+    print("🎉 FIM DA SIMULAÇÃO! VAMOS VER SEU RESULTADO: 🎉")
+    print("="*50)
+    exibir_status(producao_leite, qualidade_pasto, saude_ambiental, caixa)
+    
+    if saude_ambiental >= 75 and qualidade_pasto >= 75 and caixa > 10000:
+        print("🏆 EXCELENTE! Você alcançou o equilíbrio perfeito! Sua produção é forte, lucrativa e respeita o meio ambiente. Você é um produtor do futuro!")
+    elif saude_ambiental < 40 or qualidade_pasto < 40:
+        print("🚨 ALERTA DE DEGRADAÇÃO: Seu caixa pode até ter dinheiro, mas a terra está exaurida e o gado sofrerá no futuro. Lembre-se: sem meio ambiente, não há produção!")
+    else:
+        print("👍 BOM TRABALHO: A fazenda está produzindo, mas ainda pode melhorar a integração com a natureza para garantir a sustentabilidade a longo prazo.")
+
+# Executar o simulador
+simulador_agrinho()
